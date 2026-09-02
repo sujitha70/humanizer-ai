@@ -367,3 +367,5 @@ npm run build
 ## 📄 License
 
 MIT © 2026 HumanlyAI. Built for students, writers, and creators everywhere.
+#   h u m a n i z e r  
+ 
