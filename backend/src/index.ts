@@ -66,7 +66,7 @@ app.use(errorHandler);
 
 // Start server
 const PORT = config.port;
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log('====================================================');
   console.log(`✨ HumanlyAI Backend Server running on port ${PORT}`);
   console.log(`🌐 API Health Check: http://localhost:${PORT}/api/health`);
