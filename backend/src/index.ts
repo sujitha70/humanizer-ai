@@ -44,12 +44,17 @@ app.use(
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 
-// Mount API routes
+// Mount API routes (supports both /api/humanize and /humanize)
 app.use('/api', humanizeRoutes);
+app.use('/', humanizeRoutes);
 app.use('/api', historyRoutes);
+app.use('/', historyRoutes);
 app.use('/api', statsRoutes);
+app.use('/', statsRoutes);
 app.use('/api', contactRoutes);
+app.use('/', contactRoutes);
 app.use('/api', healthRoutes);
+app.use('/', healthRoutes);
 
 // Root fallback route
 app.get('/', (req, res) => {

@@ -2,7 +2,11 @@ import axios from 'axios';
 import { supabase } from './supabase';
 import { HumanizeRequest, HumanizeResponse, GenerationRecord, UserStats } from '../types';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+let rawUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').trim();
+// Remove trailing slashes
+rawUrl = rawUrl.replace(/\/+$/, '');
+// Ensure it points to /api if not already
+const API_URL = rawUrl.endsWith('/api') ? rawUrl : `${rawUrl}/api`;
 
 export const apiClient = axios.create({
   baseURL: API_URL,
